@@ -3,6 +3,7 @@ config.yaml
 bin/
 coverage.out
 *.test
+jobparser
+jobparser.exe
 .idea/
 .vscode/
-

@@ -1,0 +1,9 @@
+.git
+.github
+.env
+config.yaml
+bin
+coverage.out
+*.test
+README_updated.md
+

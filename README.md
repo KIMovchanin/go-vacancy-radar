@@ -89,6 +89,43 @@ go test ./...
 
 The Postgres integration test runs only when `TEST_DATABASE_URL` is set.
 
+### CI/CD
+
+GitHub Actions are included:
+
+- `CI`: runs on pushes and pull requests; checks `gofmt`, verifies modules, applies migrations against a Postgres service, runs tests, runs `go vet`, builds the binary, validates Compose, and builds the Docker image.
+- `Docker Publish`: publishes a multi-platform image to GitHub Container Registry on pushes to `main`, semantic version tags, or manual runs.
+- `Deploy VPS`: manual production deployment over SSH using `docker-compose.prod.yml`.
+- `Dependabot`: weekly updates for Go modules, GitHub Actions, and Docker base images.
+
+Published image names use this format:
+
+```text
+ghcr.io/<owner>/<repo>:latest
+ghcr.io/<owner>/<repo>:main
+ghcr.io/<owner>/<repo>:sha-<commit>
+ghcr.io/<owner>/<repo>:v0.1.0
+```
+
+To publish a release image:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+For VPS deployment, create a GitHub environment named `production` and add these repository or environment secrets:
+
+```text
+DEPLOY_HOST
+DEPLOY_USER
+DEPLOY_SSH_KEY
+DEPLOY_PATH
+DEPLOY_PORT
+```
+
+On the server, keep `docker-compose.prod.yml` and a production `.env` in `DEPLOY_PATH`. The deployment workflow sets `APP_IMAGE` automatically.
+
 ### Polite Crawling
 
 The service uses a custom User-Agent, request timeouts, retry with backoff, per-host request delay, and basic `robots.txt` checks.
@@ -179,6 +216,43 @@ go test ./...
 ```
 
 Интеграционный тест Postgres запускается только если задан `TEST_DATABASE_URL`.
+
+### CI/CD
+
+Добавлены GitHub Actions:
+
+- `CI`: запускается на push и pull request; проверяет `gofmt`, зависимости, миграции на Postgres service, тесты, `go vet`, сборку бинарника, Compose config и Docker build.
+- `Docker Publish`: публикует multi-platform Docker image в GitHub Container Registry при push в `main`, semantic version tags или ручном запуске.
+- `Deploy VPS`: ручной production deploy по SSH через `docker-compose.prod.yml`.
+- `Dependabot`: еженедельные обновления Go modules, GitHub Actions и Docker base images.
+
+Имена опубликованных образов:
+
+```text
+ghcr.io/<owner>/<repo>:latest
+ghcr.io/<owner>/<repo>:main
+ghcr.io/<owner>/<repo>:sha-<commit>
+ghcr.io/<owner>/<repo>:v0.1.0
+```
+
+Чтобы опубликовать release image:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Для VPS deploy создай GitHub environment `production` и добавь repository или environment secrets:
+
+```text
+DEPLOY_HOST
+DEPLOY_USER
+DEPLOY_SSH_KEY
+DEPLOY_PATH
+DEPLOY_PORT
+```
+
+На сервере в `DEPLOY_PATH` должны лежать `docker-compose.prod.yml` и production `.env`. Workflow сам передает нужный `APP_IMAGE`.
 
 ### Этичный Crawling
 

@@ -23,9 +23,14 @@ services:
         condition: service_healthy
     environment:
       JOBPARSER_DATABASE__URL: postgres://jobparser:jobparser@postgres:5432/jobparser?sslmode=disable
+      JOBPARSER_APP__RUN_TIMEOUT: ${JOBPARSER_APP__RUN_TIMEOUT:-2m}
+      JOBPARSER_CRAWLER__TIMEOUT: ${JOBPARSER_CRAWLER__TIMEOUT:-20s}
+      JOBPARSER_CRAWLER__DELAY: ${JOBPARSER_CRAWLER__DELAY:-2s}
       JOBPARSER_TELEGRAM__ENABLED: ${JOBPARSER_TELEGRAM__ENABLED:-false}
       JOBPARSER_TELEGRAM__BOT_TOKEN: ${JOBPARSER_TELEGRAM__BOT_TOKEN:-}
       JOBPARSER_TELEGRAM__CHAT_ID: ${JOBPARSER_TELEGRAM__CHAT_ID:-0}
+      JOBPARSER_SOURCES__GOLANG_CAFE__ENABLED: ${JOBPARSER_SOURCES__GOLANG_CAFE__ENABLED:-true}
+      JOBPARSER_SOURCES__GOLANG_BRIDGE__ENABLED: ${JOBPARSER_SOURCES__GOLANG_BRIDGE__ENABLED:-true}
     healthcheck:
       test: ["CMD", "jobparser", "healthcheck", "-config", "/app/config.yaml"]
       interval: 30s
@@ -34,4 +39,3 @@ services:
 
 volumes:
   postgres_data:
-

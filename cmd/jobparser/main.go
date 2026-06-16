@@ -87,7 +87,7 @@ func runOnce(args []string) error {
 	}
 	defer application.Close()
 
-	ctx, cancel := context.WithTimeout(context.Background(), cfg.App.ShutdownTimeoutDuration())
+	ctx, cancel := context.WithTimeout(context.Background(), cfg.App.RunTimeoutDuration())
 	defer cancel()
 	return application.RunOnce(ctx)
 }

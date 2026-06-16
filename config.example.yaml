@@ -1,0 +1,52 @@
+app:
+  log_level: info
+  schedule: "@every 30m"
+  run_on_start: true
+  run_timeout: 2m
+  shutdown_timeout: 10s
+
+database:
+  url: postgres://jobparser:jobparser@postgres:5432/jobparser?sslmode=disable
+
+migrations:
+  path: migrations
+
+crawler:
+  user_agent: "go-vacansy-parser/0.1 (+https://github.com/local/go-vacansy-parser)"
+  timeout: 20s
+  delay: 2s
+  max_retries: 3
+
+telegram:
+  enabled: false
+  bot_token: ""
+  chat_id: 0
+  api_endpoint: "https://api.telegram.org/bot%s/%s"
+  disable_web_page_preview: true
+  max_retries: 3
+
+sources:
+  golang_cafe:
+    enabled: true
+    url: https://golang.cafe/locations/remote
+  golang_bridge:
+    enabled: true
+    url: https://forum.golangbridge.org/c/jobs/8.json
+    base_url: https://forum.golangbridge.org
+    max_pages: 1
+
+filters:
+  - name: default
+    include_keywords:
+      - go
+      - golang
+    exclude_keywords:
+      - unpaid
+    locations:
+      - remote
+    remote_only: false
+    min_salary: 0
+    allowed_sources:
+      - golang_cafe
+      - golang_bridge
+

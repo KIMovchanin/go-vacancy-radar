@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS alert_logs;
+DROP TABLE IF EXISTS source_runs;
+DROP TABLE IF EXISTS jobs;
+

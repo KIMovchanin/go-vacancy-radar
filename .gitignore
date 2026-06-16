@@ -1,0 +1,8 @@
+.env
+config.yaml
+bin/
+coverage.out
+*.test
+.idea/
+.vscode/
+
